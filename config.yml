@@ -1,0 +1,69 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "weeks"
+    label: "Недели"
+    folder: "content/weeks"
+    create: true
+    slug: "week-{{slug}}"
+    format: "json"
+    extension: "json"
+    fields:
+      - { label: "Номер недели", name: "weekNumber", widget: "number" }
+      - { label: "Название темы", name: "title", widget: "string" }
+      - { label: "Даты", name: "dateRange", widget: "string" }
+      - { label: "Краткое описание", name: "summary", widget: "text" }
+      - label: "Теория"
+        name: "theory"
+        widget: "list"
+        field: { label: "Абзац", name: "paragraph", widget: "text" }
+      - label: "Статьи"
+        name: "articles"
+        widget: "list"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Ссылка", name: "url", widget: "string" }
+      - label: "Видео"
+        name: "videos"
+        widget: "list"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Ссылка", name: "url", widget: "string" }
+      - label: "Инструменты"
+        name: "tools"
+        widget: "list"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Ссылка", name: "url", widget: "string" }
+      - label: "Файлы"
+        name: "files"
+        widget: "list"
+        fields:
+          - { label: "Название", name: "title", widget: "string" }
+          - { label: "Файл", name: "file", widget: "file" }
+      - label: "Кейс"
+        name: "caseStudy"
+        widget: "list"
+        field: { label: "Абзац", name: "paragraph", widget: "text" }
+      - label: "Практика"
+        name: "practice"
+        widget: "list"
+        field: { label: "Задание", name: "task", widget: "string" }
+      - label: "Новости"
+        name: "news"
+        widget: "list"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Описание", name: "summary", widget: "text" }
+          - { label: "Категория", name: "category", widget: "string" }
+          - { label: "Ссылка", name: "url", widget: "string" }
+      - label: "Архив"
+        name: "archive"
+        widget: "list"
+        field: { label: "Пункт", name: "item", widget: "string" }
